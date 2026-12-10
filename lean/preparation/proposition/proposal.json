@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do both of the following laws hold for every $j\\ge 1$?",
+      "id": "positive-domain-and-conjunction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ j : ℕ, 1 ≤ j →\n    (BKS14325WholeEvent.count j % 10 =\n      if (∃ k : ℕ, 1 ≤ k ∧ j + 1 = 2 ^ k) then 1 else 6) ∧\n    ((¬ 4 ∣ BKS14325WholeEvent.count j) ↔\n      ∃ i p : ℕ, p ≤ i ∧ j + 1 = 2 ^ i + 2 ^ p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $j$, let $A(j)$ count permutations $\\sigma$ of $\\{1,\\ldots,3j+2\\}$ in which each length-five window starting at $1+3t$, for $0\\le t<j$, has relative order $14325$. Equivalently, with $(r_1,r_2,r_3,r_4,r_5)=(1,4,3,2,5)$, require the following for every such $t$ and all $a,b\\in\\{1,\\ldots,5\\}$.\n\n$$\\sigma_{3t+a}<\\sigma_{3t+b}\\quad\\Longleftrightarrow\\quad r_a<r_b.$$",
+      "id": "prescribed-windows-and-ranks",
+      "lean_fragment": "/-- The ranks of 14325, numbered from zero. -/\ndef BKS14325WholeEvent.pattern : Fin 5 → Fin 5 := ![0, 3, 2, 1, 4]\n\n/-- Position of offset a in prescribed window t. -/\ndef BKS14325WholeEvent.windowIndex (j : ℕ) (t : Fin j) (a : Fin 5) :\n    Fin (5 + (j - 1) * 3) :=\n  ⟨t.val * 3 + a.val, by omega⟩\n\n/-- The rank comparisons in every prescribed window. Extra occurrences are allowed. -/\ndef BKS14325WholeEvent.packs (j : ℕ)\n    (w : Fin (5 + (j - 1) * 3) → Fin (5 + (j - 1) * 3)) : Prop :=\n  ∀ (t : Fin j) (a b : Fin 5),\n    (w (BKS14325WholeEvent.windowIndex j t a) <\n      w (BKS14325WholeEvent.windowIndex j t b) ↔\n      BKS14325WholeEvent.pattern a < BKS14325WholeEvent.pattern b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Additional occurrences at other positions are allowed.",
+      "id": "additional-occurrences",
+      "lean_fragment": "/-- The rank comparisons in every prescribed window. Extra occurrences are allowed. -/\ndef BKS14325WholeEvent.packs (j : ℕ)\n    (w : Fin (5 + (j - 1) * 3) → Fin (5 + (j - 1) * 3)) : Prop :=\n  ∀ (t : Fin j) (a b : Fin 5),\n    (w (BKS14325WholeEvent.windowIndex j t a) <\n      w (BKS14325WholeEvent.windowIndex j t b) ↔\n      BKS14325WholeEvent.pattern a < BKS14325WholeEvent.pattern b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each qualifying permutation is counted once.",
+      "id": "literal-permutation-count",
+      "lean_fragment": "/-- The number of permutations satisfying the prescribed windows. -/\nnoncomputable def BKS14325WholeEvent.count (j : ℕ) : ℕ :=\n  Nat.card {w : Equiv.Perm (Fin (5 + (j - 1) * 3)) // BKS14325WholeEvent.packs j w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(j)\\bmod 10 =\n\\begin{cases}\n1 & \\text{if } j+1=2^k\\text{ for some integer }k\\ge 1,\\\\\n6 & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "modulo-ten-law",
+      "lean_fragment": "    (BKS14325WholeEvent.count j % 10 =\n      if (∃ k : ℕ, 1 ≤ k ∧ j + 1 = 2 ^ k) then 1 else 6) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$4\\nmid A(j)\\quad\\Longleftrightarrow\\quad\\exists\\, i,p\\in\\mathbb{Z}_{\\ge 0}\\text{ with }p\\le i\\text{ and } j+1=2^i+2^p.$$\n\nThe second law asks for an exact description of the exceptions to divisibility by 4. Its reverse implication is part of the TrureTuring preregistration and goes beyond the direction explicitly asserted in §7, item 11.",
+      "id": "exact-four-divisibility",
+      "lean_fragment": "    ((¬ 4 ∣ BKS14325WholeEvent.count j) ↔\n      ∃ i p : ℕ, p ≤ i ∧ j + 1 = 2 ^ i + 2 ^ p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exception criterion includes $p=0$ and $p=i$.",
+      "id": "allowed-exponent-boundaries",
+      "lean_fragment": "    ((¬ 4 ∣ BKS14325WholeEvent.count j) ↔\n      ∃ i p : ℕ, p ≤ i ∧ j + 1 = 2 ^ i + 2 ^ p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8346305fac7d2bddf15f17338a12f1925adc630a",
+  "reading": {
+    "en": {
+      "contribution": "The target requires both laws at every positive window count. It specifies the residue modulo ten and exactly when the same count fails to be divisible by four.",
+      "credit": "Blitvić, Kammoun and Steingrímsson report the observations in Section 7, item 11. The TrureTuring preregistration requires nondivisibility for every exception-family member. Its fixed Lean declarations prove both full laws.",
+      "motivation": "The paper reports two modular regularities in the count of permutations packed by regularly spaced occurrences of 14325. The modulo-ten observation was checked through at least 23 occurrences.",
+      "statement": "For a positive integer $j$, let $A(j)$ count permutations $\\sigma$ of $\\{1,\\ldots,3j+2\\}$ in which each length-five window starting at $1+3t$, for $0\\le t<j$, has relative order $14325$. Equivalently, with $(r_1,r_2,r_3,r_4,r_5)=(1,4,3,2,5)$, require the following for every such $t$ and all $a,b\\in\\{1,\\ldots,5\\}$.\n\n$$\\sigma_{3t+a}<\\sigma_{3t+b}\\quad\\Longleftrightarrow\\quad r_a<r_b.$$\n\nAdditional occurrences at other positions are allowed. Do both of the following laws hold for every $j\\ge 1$?\n\n$$\nA(j)\\bmod 10 =\n\\begin{cases}\n1 & \\text{if } j+1=2^k\\text{ for some integer }k\\ge 1,\\\\\n6 & \\text{otherwise}.\n\\end{cases}\n$$\n\n$$4\\nmid A(j)\\quad\\Longleftrightarrow\\quad\\exists\\, i,p\\in\\mathbb{Z}_{\\ge 0}\\text{ with }p\\le i\\text{ and } j+1=2^i+2^p.$$\n\nThe second law asks for an exact description of the exceptions to divisibility by 4. Its reverse implication is part of the TrureTuring preregistration and goes beyond the direction explicitly asserted in §7, item 11.",
+      "title": "Exact modular laws for overlap-two packings of 14325"
+    },
+    "zh": {
+      "contribution": "同一个指定窗口计数在每个正整数规模下须同时满足模 10 分段公式，以及不能被 4 整除的充要条件。",
+      "credit": "Blitvić、Kammoun 和 Steingrímsson 在第 7 节第 11 项报告两条经验观察。TrureTuring 预登记补充例外族成员都不能被 4 整除的方向，固定 Lean 声明证明两条完整规律。",
+      "motivation": "论文在模式 14325 重叠两位的装填计数中发现两条同余规律，其中模 10 规律至少检验到 23 次指定出现。",
+      "statement": "对正整数 $j$，令 $A(j)$ 为集合 $\\{1,\\ldots,3j+2\\}$ 上满足指定窗口条件的置换 $\\sigma$ 的个数。对每个 $0\\le t<j$，从第 $1+3t$ 位开始的连续五项窗口都具有模式 $14325$ 的相对大小次序。令 $(r_1,r_2,r_3,r_4,r_5)=(1,4,3,2,5)$，即对每个这样的 $t$ 及任意 $a,b\\in\\{1,\\ldots,5\\}$，要求\n\n$$\\sigma_{3t+a}<\\sigma_{3t+b}\\quad\\Longleftrightarrow\\quad r_a<r_b.$$\n\n允许在其他位置额外出现该模式。下列两条规律是否对每个 $j\\ge 1$ 同时成立？\n\n$$\nA(j)\\bmod 10 =\n\\begin{cases}\n1 & \\text{若存在整数 }k\\ge 1\\text{ 使 }j+1=2^k,\\\\\n6 & \\text{其余情形}.\n\\end{cases}\n$$\n\n$$4\\nmid A(j)\\quad\\Longleftrightarrow\\quad\\text{存在非负整数 }i,p\\text{ 满足 }p\\le i\\text{ 且 }j+1=2^i+2^p.$$\n\n第二条刻画 4 整除性的全部例外。其逆向蕴含见 TrureTuring 预登记，超出原论文第 7 节第 11 项明确陈述的方向。",
+      "title": "14325 重叠两位装填计数的精确同余规律"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-092629-2910-bks-14325-overlap-two-exact-modular-laws",
+  "review_scope": {
+    "boundary_cases": "The target begins at j=1. The dyadic exponent satisfies k≥1 and the two-power witnesses permit both p=0 and p=i, including i=p=0 at j=1.",
+    "correspondence": {
+      "conclusion": "The proposition conjoins the modulo-ten residue rule with the exact equivalence between failure of divisibility by four and membership in the two-power exception family.",
+      "correspondence": "Adding one to each finite position and rank identifies the window comparisons. Adding one to both sides of each paper equation for j gives the stated power equations for j+1.",
+      "definitions": "Paper Definitions 2.2, 2.3 and 2.6 specialize to length five, overlap two and stride three. Lean numbers ranks and positions from zero and counts the resulting permutation subtype.",
+      "hypotheses": "For each natural j with 1 ≤ j, every window in Fin j must satisfy all strict comparisons over offsets in Fin 5. Remark 2.7 permits extra occurrences at other starts.",
+      "reviewer": "site-review-18xu6dbr3k3i_j2qcU5Z6yfzwl9X9V-2pAfFDtjEGc8",
+      "scope": "The target fixes 14325 and overlap two. The paper expressly gives divisibility outside the exception family, and the preregistration supplies nondivisibility on the family.",
+      "source_statement": "Section 7, item 11 on p. 49 gives two modular observations. The fixed dossier records the full preregistration as the source of the extra implication in the exact divisibility criterion."
+    },
+    "dependencies": "The target uses finite positions, permutation equivalences and subtype cardinality together with natural powers, remainder and divisibility.",
+    "domains": "The sizes, window indices, counts and exponents are natural numbers. In one-based notation Fin 5 gives offsets 1 through 5, and Fin j enumerates exactly the j prescribed windows.",
+    "nonvacuity": "At j=1 the single eligible permutation 14325 gives A(1)=1 and j+1=2. This index realizes the first modulo-ten case and the equal-exponent exception.",
+    "preparer": "site-publication-8346305fac7d2bddf15f17338a12f1925adc630a",
+    "reviewer": "site-review-18xu6dbr3k3i_j2qcU5Z6yfzwl9X9V-2pAfFDtjEGc8",
+    "source_sha256": "4364e62b6a212829fadb155628143236e9c3938f6183653315709f91e9c2e596",
+    "target_digest": "b62fe2d7e78b980ad405ee606e39a8b284add141a3ad94bed477b9c60751609d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Natasha Blitvić",
+      "Mohammed Slim Kammoun",
+      "Einar Steingrímsson"
+    ],
+    "locator": "§7, item 11, both modular observations, printed and PDF p. 49. The exact modulo-4 exception criterion is specified in the TrureTuring preregistration.",
+    "path": "README.md",
+    "prior_credit": "Blitvić, Kammoun and Steingrímsson reported both empirical regularities in §7, item 11. TrureTuring preregistered the exact modulo-4 exception criterion and proved both universal laws in Lean as count_mod_ten and count_mod_four_iff at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "8346305fac7d2bddf15f17338a12f1925adc630a",
+    "sha256": "4364e62b6a212829fadb155628143236e9c3938f6183653315709f91e9c2e596"
+  },
+  "source_digest": "4364e62b6a212829fadb155628143236e9c3938f6183653315709f91e9c2e596",
+  "sources": {
+    "README.md": {
+      "sha256": "4364e62b6a212829fadb155628143236e9c3938f6183653315709f91e9c2e596"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Classical\n\n/-- The ranks of 14325, numbered from zero. -/\ndef BKS14325WholeEvent.pattern : Fin 5 → Fin 5 := ![0, 3, 2, 1, 4]\n\n/-- Position of offset a in prescribed window t. -/\ndef BKS14325WholeEvent.windowIndex (j : ℕ) (t : Fin j) (a : Fin 5) :\n    Fin (5 + (j - 1) * 3) :=\n  ⟨t.val * 3 + a.val, by omega⟩\n\n/-- The rank comparisons in every prescribed window. Extra occurrences are allowed. -/\ndef BKS14325WholeEvent.packs (j : ℕ)\n    (w : Fin (5 + (j - 1) * 3) → Fin (5 + (j - 1) * 3)) : Prop :=\n  ∀ (t : Fin j) (a b : Fin 5),\n    (w (BKS14325WholeEvent.windowIndex j t a) <\n      w (BKS14325WholeEvent.windowIndex j t b) ↔\n      BKS14325WholeEvent.pattern a < BKS14325WholeEvent.pattern b)\n\n/-- The number of permutations satisfying the prescribed windows. -/\nnoncomputable def BKS14325WholeEvent.count (j : ℕ) : ℕ :=\n  Nat.card {w : Equiv.Perm (Fin (5 + (j - 1) * 3)) // BKS14325WholeEvent.packs j w}\n\n/-- The modular observations on p. 49, with the preregistered exact exception criterion. -/\ndef wishpool_target_prop : Prop :=\n  ∀ j : ℕ, 1 ≤ j →\n    (BKS14325WholeEvent.count j % 10 =\n      if (∃ k : ℕ, 1 ≤ k ∧ j + 1 = 2 ^ k) then 1 else 6) ∧\n    ((¬ 4 ∣ BKS14325WholeEvent.count j) ↔\n      ∃ i p : ℕ, p ≤ i ∧ j + 1 = 2 ^ i + 2 ^ p)\n",
+    "state": "preparing",
+    "target_digest": "b62fe2d7e78b980ad405ee606e39a8b284add141a3ad94bed477b9c60751609d"
+  },
+  "target_id": "proposition"
+}

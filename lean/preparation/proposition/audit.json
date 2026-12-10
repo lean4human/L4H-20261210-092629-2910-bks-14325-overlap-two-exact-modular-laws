@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantified domain starts at j=1 and extends over arbitrarily large natural j.",
+      "clause": "positive-domain-and-conjunction",
+      "conclusion": "The conjunction requires both exact modular results for the same function at each positive index.",
+      "definitions": "The variable j is the number of length-five windows at the regularly prescribed starts.",
+      "dependencies": "The declaration uses the same natural index and packing count in both conjuncts.",
+      "hypotheses": "The domain condition 1 ≤ j precedes the conjunction and applies equally to both laws.",
+      "nonvacuity": "The source table starts with one prescribed window, an admissible value in the frozen target.",
+      "quantifiers": "One universal quantifier over j governs both conclusions at the same positive index.",
+      "scope_and_credit": "Section 7 item 11 reports the two empirical regularities. The fixed preregistration supplies the additional implication in the exact second law.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first window starts at one and the final window ends at 3j+2. Equal offsets make both strict comparisons false.",
+      "clause": "prescribed-windows-and-ranks",
+      "conclusion": "The one-based position is 3t+a. Shifting labels preserves both strict comparisons and their equivalence.",
+      "definitions": "The source length 5+3(j−1) equals 3j+2 for positive j. Adding one to the Lean ranks recovers (1,4,3,2,5).",
+      "dependencies": "The bound carried by each Fin position is an index validity proof. Membership is specified by the comparisons.",
+      "hypotheses": "For a permutation of the exact length, the zero-based window position is t.val * 3 + a.val.",
+      "nonvacuity": "At j=1 the one-line permutation 14325 satisfies every comparison in the unique window.",
+      "quantifiers": "The formal predicate compares each ordered pair in Fin 5 for every window indexed by Fin j.",
+      "scope_and_credit": "Definitions 2.2 and 2.3 give order isomorphism and consecutive occurrences. Definition 2.6 fixes the starts and length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=1 the only length-five start is the prescribed start in the permutation of length five.",
+      "clause": "additional-occurrences",
+      "conclusion": "Every permutation matching the prescribed windows satisfies the condition, regardless of other starts.",
+      "definitions": "A start outside the regular list falls outside the packing predicate’s window comparisons.",
+      "dependencies": "The prescribed starts are determined by windowIndex and by the Fin j quantifier in packs.",
+      "hypotheses": "The packing condition requires the occurrences at the prescribed starts only.",
+      "nonvacuity": "The convention admits the one-window example with exactly one qualifying permutation.",
+      "quantifiers": "The window quantifier ranges over precisely the regular starts given by the Fin j indexing.",
+      "scope_and_credit": "Remark 2.7 explicitly permits additional occurrences outside the regular starts. Lean carries over that convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=1 the set has five labels and the strict ranks determine a unique qualifying permutation.",
+      "clause": "literal-permutation-count",
+      "conclusion": "Taking the cardinality gives one counted element for each actual qualifying permutation.",
+      "definitions": "Nat.card counts the subtype of Equiv.Perm whose elements satisfy the packing predicate.",
+      "dependencies": "The definition uses the cardinality of the permutation subtype with the packing predicate as membership.",
+      "hypotheses": "A permutation is eligible precisely when its prescribed windows satisfy all pairwise comparisons.",
+      "nonvacuity": "The first row in the paper’s item 11 table records count one, in agreement with the one-window case.",
+      "quantifiers": "At a fixed j, the subtype ranges over permutations of the one finite set of the specified size.",
+      "scope_and_credit": "The count concerns the permutations in Definition 2.6 at K=5 and m=2, as enumerated in item 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first dyadic case j=1 admits k=1. The exponent k=0 would require j=0, outside the quantified domain.",
+      "clause": "modulo-ten-law",
+      "conclusion": "The conditional specifies remainder one precisely on the dyadic indices and six at all other indices.",
+      "definitions": "The operation count j % 10 corresponds to the natural remainder of A(j) modulo ten.",
+      "dependencies": "The condition and conclusion use the literal count, natural remainder and natural powers of two.",
+      "hypotheses": "The positive size condition and exponent bound match the paper’s dyadic indices after translating j by one.",
+      "nonvacuity": "The first two table rows give counts 1 and 6 at j=1 and j=2. Their j+1 values of 2 and 3 realize both branches.",
+      "quantifiers": "At each positive j, the condition quantifies existentially over natural k satisfying k≥1 and j+1=2^k.",
+      "scope_and_credit": "The first paragraph of item 11 reports the observed rule through at least 23 occurrences. The target asks whether it holds universally.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equal pair i=p=0 certifies j=1 as an exception, while p=0 also admits unequal pairs.",
+      "clause": "exact-four-divisibility",
+      "conclusion": "Nondivisibility implies family membership by contraposing the paper direction. Family membership implies nondivisibility by the extra direction.",
+      "definitions": "The right side expresses membership in the two-power exception family. The left side negates ordinary divisibility by four.",
+      "dependencies": "Both implications use the same count and the same natural divisibility and exponent expressions.",
+      "hypotheses": "Both exponents are nonnegative and weakly ordered by p≤i. The outer natural index has j≥1.",
+      "nonvacuity": "The table gives A(1)=1 in the family and A(6)=902796 outside it. The latter index has j+1=7.",
+      "quantifiers": "For every positive j, the equivalence uses an existential pair of natural exponents i and p.",
+      "scope_and_credit": "The paper’s paragraph after the table supplies the outside-family observation. The dossier records the full TrureTuring preregistration as the source of the reverse implication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition includes i=p=0 at j=1 and i=1,p=0 at j=2.",
+      "clause": "allowed-exponent-boundaries",
+      "conclusion": "Both kinds of permitted witnesses yield an instance of the exact nondivisibility condition.",
+      "definitions": "A zero exponent contributes one. An equal pair contributes twice the same power of two.",
+      "dependencies": "The natural-number domains and the weak order suffice to retain the listed boundaries.",
+      "hypotheses": "The condition uses p≤i, with no positive lower bound on either exponent.",
+      "nonvacuity": "The two first table counts, 1 and 6, illustrate the allowed equal-exponent and zero-exponent witnesses.",
+      "quantifiers": "The existential witnesses are natural i and p, so zero and equal exponents both lie in the domain.",
+      "scope_and_credit": "The printed family specifies 0≤p≤i, and the exact preregistration keeps those same endpoints.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e65325c01dc88fcb91fed4b1718c17b5434b128cc89fc0d20721c0957ff6701c",
+  "repository": "lean4human/L4H-20261210-092629-2910-bks-14325-overlap-two-exact-modular-laws",
+  "reviewer_operation": "site-review-18xu6dbr3k3i_j2qcU5Z6yfzwl9X9V-2pAfFDtjEGc8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the frozen manuscript’s window domain, all strict pairwise comparisons, allowance for extra occurrences, literal permutation cardinality, both universal modular conclusions and the two exponent boundaries. The Lean quantifiers and definitions recover the paper’s packing convention. The paper supports the outside-family divisibility direction and the fixed preregistration supplies the additional implication.",
+  "source_digest": "4364e62b6a212829fadb155628143236e9c3938f6183653315709f91e9c2e596",
+  "target_id": "proposition"
+}
