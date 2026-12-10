@@ -24,6 +24,30 @@
           "value": "两条规律分别用 2 的幂与两个 2 的幂之和，刻画同一个置换计数在所有规模下的同余性质。"
         }
       },
+      "review": {
+        "boundary_cases": "The target begins at j=1. The dyadic exponent satisfies k≥1 and the two-power witnesses permit both p=0 and p=i, including i=p=0 at j=1.",
+        "correspondence": {
+          "conclusion": "The proposition conjoins the modulo-ten residue rule with the exact equivalence between failure of divisibility by four and membership in the two-power exception family.",
+          "correspondence": "Adding one to each finite position and rank identifies the window comparisons. Adding one to both sides of each paper equation for j gives the stated power equations for j+1.",
+          "definitions": "Paper Definitions 2.2, 2.3 and 2.6 specialize to length five, overlap two and stride three. Lean numbers ranks and positions from zero and counts the resulting permutation subtype.",
+          "hypotheses": "For each natural j with 1 ≤ j, every window in Fin j must satisfy all strict comparisons over offsets in Fin 5. Remark 2.7 permits extra occurrences at other starts.",
+          "reviewer": "site-review-18xu6dbr3k3i_j2qcU5Z6yfzwl9X9V-2pAfFDtjEGc8",
+          "scope": "The target fixes 14325 and overlap two. The paper expressly gives divisibility outside the exception family, and the preregistration supplies nondivisibility on the family.",
+          "source_statement": "Section 7, item 11 on p. 49 gives two modular observations. The fixed dossier records the full preregistration as the source of the extra implication in the exact divisibility criterion."
+        },
+        "dependencies": "The target uses finite positions, permutation equivalences and subtype cardinality together with natural powers, remainder and divisibility.",
+        "domains": "The sizes, window indices, counts and exponents are natural numbers. In one-based notation Fin 5 gives offsets 1 through 5, and Fin j enumerates exactly the j prescribed windows.",
+        "evidence": {
+          "audit_sha256": "1689a5d934e5f2545ae424a621bcbc2001a4056dc912faf6955e8c5f19964ef1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e65325c01dc88fcb91fed4b1718c17b5434b128cc89fc0d20721c0957ff6701c"
+        },
+        "nonvacuity": "At j=1 the single eligible permutation 14325 gives A(1)=1 and j+1=2. This index realizes the first modulo-ten case and the equal-exponent exception.",
+        "preparer": "site-publication-8346305fac7d2bddf15f17338a12f1925adc630a",
+        "reviewer": "site-review-18xu6dbr3k3i_j2qcU5Z6yfzwl9X9V-2pAfFDtjEGc8",
+        "source_sha256": "4364e62b6a212829fadb155628143236e9c3938f6183653315709f91e9c2e596",
+        "target_digest": "b62fe2d7e78b980ad405ee606e39a8b284add141a3ad94bed477b9c60751609d"
+      },
       "source": {
         "authors": [
           "Natasha Blitvić",
@@ -36,7 +60,7 @@
         "revision": "8346305fac7d2bddf15f17338a12f1925adc630a",
         "sha256": "4364e62b6a212829fadb155628143236e9c3938f6183653315709f91e9c2e596"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b62fe2d7e78b980ad405ee606e39a8b284add141a3ad94bed477b9c60751609d"
     }
   }
